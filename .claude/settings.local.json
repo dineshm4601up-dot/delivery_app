@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes shadcn@latest add input label select dialog table card badge form textarea checkbox separator sheet tabs sonner dropdown-menu alert-dialog skeleton -y)",
+      "Bash(npx --yes @next/codemod@canary middleware-to-proxy . --force)"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, Package, UserCog, Route as RouteIcon, Truck } from "lucide-react";
+import { LayoutDashboard, Users, Package, UserCog, Route as RouteIcon, Truck, ClipboardList, PackageCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { APP_ROUTES } from "@/lib/constants";
 
@@ -12,6 +12,8 @@ const NAV_ITEMS = [
   { href: APP_ROUTES.adminProducts, label: "Products", icon: Package },
   { href: APP_ROUTES.adminAgents, label: "Agents", icon: UserCog },
   { href: APP_ROUTES.adminRoutes, label: "Routes", icon: RouteIcon },
+  { href: APP_ROUTES.adminOrders, label: "Orders", icon: ClipboardList },
+  { href: APP_ROUTES.adminDeliveries, label: "Deliveries", icon: PackageCheck },
 ];
 
 export function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {

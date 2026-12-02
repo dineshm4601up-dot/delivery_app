@@ -58,6 +58,18 @@ export async function getProductById(id: string): Promise<ProductWithCategory | 
   return toProductWithCategory(data);
 }
 
+export async function getActiveProducts(): Promise<Pick<Product, "id" | "product_code" | "product_name" | "unit">[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, product_code, product_name, unit")
+    .eq("status", "ACTIVE")
+    .order("product_name", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+
 export async function getCategories(): Promise<ProductCategory[]> {
   const supabase = await createClient();
   const { data, error } = await supabase

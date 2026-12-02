@@ -81,6 +81,18 @@ export async function getCustomerAreasAndCities(): Promise<{ areas: string[]; ci
   return { areas: [...areas].sort(), cities: [...cities].sort() };
 }
 
+export async function getActiveCustomers(): Promise<Pick<Customer, "id" | "customer_code" | "customer_name">[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("customers")
+    .select("id, customer_code, customer_name")
+    .eq("status", "ACTIVE")
+    .order("customer_name", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+
 export async function getActiveCustomersNotOnRoute(routeId: string): Promise<
   Pick<CustomerWithAddress, "id" | "customer_code" | "customer_name">[]
 > {
